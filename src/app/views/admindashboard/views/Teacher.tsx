@@ -73,16 +73,17 @@ const Teacher = () => {
     if (!currentSession?._id) { toast.error("No active session"); return; }
     setLoading(true);
     try {
-      if (view === "add") {
-        await axios.post(`${apiUrl}/api/create-teachers`, {
-          username: form.name,
-          email: form.email,
-          phone: form.phone,
-          address: form.address,
-          password: form.password,
-          session: currentSession._id,
-        }, { headers: authHeaders() });
-        toast.success("Teacher created successfully");
+    if (view === "add") {
+  await axios.post(`${apiUrl}/api/create-teachers`, {
+    username: form.name,
+    email: form.email,
+    phone: form.phone,
+    address: form.address,
+    password: form.password,
+    sessionId: currentSession._id,
+  }, { headers: authHeaders() });
+  toast.success("Teacher created successfully");
+
       } else if (view === "edit" && selectedTeacher?._id) {
         await axios.put(`${apiUrl}/api/teachers/${selectedTeacher._id}`, {
           username: form.name,
